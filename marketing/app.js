@@ -49,7 +49,7 @@
     observeReveals(list);
   }
 
-  function applyLang(lang) {
+  function applyLang(lang, user) {
     const dict = I18N[lang];
     if (!dict) return;
     window.__psLang = lang;
@@ -83,7 +83,7 @@
       b.classList.toggle("active", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
-    store.set(STORE_KEY, lang);
+    if (user) store.set(STORE_KEY, lang); // yalnız elle seçilen dil kalıcı olur
     document.dispatchEvent(new CustomEvent("ps:lang", { detail: { lang } }));
   }
 
@@ -105,7 +105,7 @@
     burger.addEventListener("click", () => { const open = nav.classList.toggle("menu-open"); burger.setAttribute("aria-expanded", open ? "true" : "false"); });
     document.querySelectorAll(".nav-mobile a").forEach((a) => a.addEventListener("click", () => { nav.classList.remove("menu-open"); burger.setAttribute("aria-expanded", "false"); }));
   }
-  document.querySelectorAll(".lang-flag").forEach((btn) => btn.addEventListener("click", () => applyLang(btn.getAttribute("data-lang"))));
+  document.querySelectorAll(".lang-flag").forEach((btn) => btn.addEventListener("click", () => applyLang(btn.getAttribute("data-lang"), true)));
 
   applyLang(detectLang());
   observeReveals(document);
