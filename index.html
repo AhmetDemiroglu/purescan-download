@@ -157,8 +157,13 @@
         // ====== CONFIG ======
         // App Store linki yayına girince doldur: 'https://apps.apple.com/app/idXXXXXXXXXX'
         // Boşken iOS'ta "Çok yakında" pasif düğmesi görünür, yalnız Android otomatik yönlenir.
+        // Kaynak etiketi: bağlantıya ?c=ETIKET eklenirse ziyaret ve mağaza tıklaması o etiketle sayılır (ör. ?c=INSTAGRAM).
+        // Sayaç kişisel veri tutmaz: yalnız gün, etiket ve adet. Mağaza bağlantısı sayacın üzerinden yönlendirilir.
+        // iOS yayına girince appStore değeri: TRACK + '/go/ios?c=' + SRC
+        const SRC = ((new URLSearchParams(location.search).get('c') || 'LANDING').toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 32)) || 'LANDING';
+        const TRACK = 'https://purescan-be234.web.app';
         const STORE = {
-            play: 'https://play.google.com/store/apps/details?id=com.septimuslab.purescan',
+            play: TRACK + '/go/android?c=' + SRC,
             appStore: ''
         };
         const AUTO_REDIRECT_SECONDS = 3;
@@ -192,6 +197,9 @@
 
         // Arama motoru botları sayfada kalır (Googlebot akıllı telefon UA'sı "Android" içerir).
         const isBot = /bot|crawl|spider|slurp|lighthouse|mediapartners/i.test(ua);
+
+        // Ziyaret sayacı (botlar sayılmaz).
+        if (!isBot) { new Image().src = TRACK + '/t?c=' + SRC; }
 
         // Hangi mağazaya otomatik yönlendirilecek? (link yoksa null)
         let target = null;
