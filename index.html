@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>PureScan Cosmetics | by SeptimusLab</title>
-    <meta name="description" content="PureScan Cosmetics: kozmetik ürünün içerik listesini tara, her bileşeni ve cilt uyumunu saniyeler içinde gör. Google Play'de ücretsiz.">
+    <meta name="description" content="PureScan Cosmetics: kozmetik ürünün içerik listesini tara, her bileşeni ve cilt uyumunu saniyeler içinde gör. iOS ve Android'de ücretsiz.">
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://purescan.septimuslab.com/" />
     <meta name="theme-color" content="#FAF7F1">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="PureScan Cosmetics">
     <meta property="og:title" content="PureScan Cosmetics: Cildine ne sürdüğünü bil">
-    <meta property="og:description" content="İçerik listesini tara, her bileşeni saniyeler içinde öğren. Google Play'de ücretsiz.">
+    <meta property="og:description" content="İçerik listesini tara, her bileşeni saniyeler içinde öğren. iOS ve Android'de ücretsiz.">
     <meta property="og:url" content="https://purescan.septimuslab.com/">
     <meta property="og:image" content="https://purescan.septimuslab.com/assets/og/og-tr.png">
     <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
     <meta property="og:locale" content="tr_TR">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="PureScan Cosmetics: Cildine ne sürdüğünü bil">
-    <meta name="twitter:description" content="İçerik listesini tara, her bileşeni saniyeler içinde öğren. Google Play'de ücretsiz.">
+    <meta name="twitter:description" content="İçerik listesini tara, her bileşeni saniyeler içinde öğren. iOS ve Android'de ücretsiz.">
     <meta name="twitter:image" content="https://purescan.septimuslab.com/assets/og/og-tr.png">
     <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=2" />
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=2" />
@@ -118,7 +118,7 @@
         </div>
 
         <h1 id="title">Arkadaki o küçük yazı <em>ne diyor?</em></h1>
-        <p class="sub" id="sub">PureScan Cosmetics, Google Play'de ücretsiz.</p>
+        <p class="sub" id="sub">PureScan Cosmetics, iOS ve Android'de ücretsiz.</p>
 
         <div class="stores" id="stores"></div>
         <div class="status" id="status"></div>
@@ -132,22 +132,22 @@
 
     <script>
         // ====== CONFIG ======
-        // App Store linki yayına girince doldur: TRACK + '/go/ios?c=' + SRC
-        // Boşken iOS'ta "Çok yakında" pasif düğmesi görünür, yalnız Android otomatik yönlenir.
+        // İki mağaza tıklaması da sayaçtan geçer, sayaç ülke kodu olmayan mağaza bağlantısına yönlendirir.
+        // appStore boş bırakılırsa iOS'ta "Çok yakında" pasif düğmesi görünür.
         // Kaynak etiketi: bağlantıya ?c=ETIKET eklenirse ziyaret ve mağaza tıklaması o etiketle sayılır (ör. ?c=INSTAGRAM).
         const SRC = ((new URLSearchParams(location.search).get('c') || 'LANDING').toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 32)) || 'LANDING';
         const TRACK = 'https://purescan-be234.web.app';
         const STORE = {
             play: TRACK + '/go/android?c=' + SRC,
-            appStore: ''
+            appStore: TRACK + '/go/ios?c=' + SRC
         };
         const AUTO_REDIRECT_SECONDS = 3;
 
         const TXT = {
-            tr: { title: 'Arkadaki o küçük yazı <em>ne diyor?</em>', sub: "PureScan Cosmetics, Google Play'de ücretsiz.",
+            tr: { title: 'Arkadaki o küçük yazı <em>ne diyor?</em>', sub: "PureScan Cosmetics, iOS ve Android'de ücretsiz.",
                   going: 'Mağazaya götürüyorum', bubbleGo: 'Seni mağazaya götürüyorum!', bubbleHi: 'Merhaba, ben Damla!',
                   stay: 'Burada kal', choose: 'Telefonundaki mağazayı seç.', soon: 'App Store sürümü çok yakında.', soonBtn: 'Çok yakında', more: 'Uygulamayı tanı →' },
-            en: { title: 'What does that <em>tiny print</em> say?', sub: 'PureScan Cosmetics is free on Google Play.',
+            en: { title: 'What does that <em>tiny print</em> say?', sub: 'PureScan Cosmetics is free on iOS and Android.',
                   going: 'Taking you to the store', bubbleGo: "I'll take you to the store!", bubbleHi: "Hi, I'm Damla!",
                   stay: 'Stay here', choose: "Pick your phone's store.", soon: 'Coming soon to the App Store.', soonBtn: 'Coming soon', more: 'Learn about the app →' }
         };

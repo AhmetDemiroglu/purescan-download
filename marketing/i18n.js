@@ -11,7 +11,7 @@
     hero: {
       title: `Arkadaki o küçük yazı <span class="hl">ne diyor?</span>`,
       desc: `Ambalajın arkasındaki içerik listesinin fotoğrafını çek. PureScan her bileşeni sade bir dille açıklar, dikkat edilecekleri işaretler ve cilt tipine uyup uymadığını söyler.`,
-      note: `Google Play'de ücretsiz. iOS sürümü yakında.`,
+      note: `iOS ve Android'de ücretsiz.`,
       scroll: `Kaydır`,
     },
     roles: { hum: `nemlendirici`, act: `aktif`, fra: `koku verici`, pre: `koruyucu` },
@@ -50,7 +50,7 @@
     },
     cta: {
       heading: `Bir sonraki etiketi bu akşam oku.`,
-      text: `Google Play'de ücretsiz. iOS sürümü yolda.`,
+      text: `App Store ve Google Play'de ücretsiz.`,
     },
     mascot: {
       label: `PureScan Cosmetics'i indir`,
@@ -75,7 +75,7 @@
     hero: {
       title: `What does that <span class="hl">tiny print</span> say?`,
       desc: `Take a photo of the ingredient list on the back of the pack. PureScan explains each ingredient in plain words, flags what needs attention and tells you whether it suits your skin type.`,
-      note: `Free on Google Play. iOS version coming soon.`,
+      note: `Free on iOS and Android.`,
       scroll: `Scroll`,
     },
     roles: { hum: `humectant`, act: `active`, fra: `fragrance`, pre: `preservative` },
@@ -114,7 +114,7 @@
     },
     cta: {
       heading: `Read your next label tonight.`,
-      text: `Free on Google Play. The iOS version is on its way.`,
+      text: `Free on the App Store and Google Play.`,
     },
     mascot: {
       label: `Download PureScan Cosmetics`,

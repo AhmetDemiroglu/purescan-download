@@ -4,10 +4,10 @@
   const I18N = window.I18N || {};
   const LANGS = ["tr", "en"];
   const STORE_KEY = "psc_lang";
-  // Play tıklaması kök sayfadaki sayaçtan geçer (kaynak: MARKETING). iOS yayına girince ios alanını doldur:
-  // TRACK + "/go/ios?c=MARKETING"
+  // Mağaza tıklamaları kök sayfadaki sayaçtan geçer (kaynak: MARKETING).
+  // Sayaç ülke kodu olmayan mağaza bağlantısına yönlendirir, App Store kullanıcının kendi ülkesinde açılır.
   const TRACK = "https://purescan-be234.web.app";
-  const STORE = { ios: "", android: TRACK + "/go/android?c=MARKETING" };
+  const STORE = { ios: TRACK + "/go/ios?c=MARKETING", android: TRACK + "/go/android?c=MARKETING" };
 
   const resolve = (path, obj) => path.split(".").reduce((a, k) => (a == null ? a : a[k]), obj);
   const store = {
